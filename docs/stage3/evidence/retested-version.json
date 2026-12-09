@@ -1,0 +1,6 @@
+{
+  "git_commit": "pre-squash snapshot (not in current history); the JAR and image SHA-256 hashes identify the build",
+  "jar_sha256": "e8ac3dbb4f3e264382c0f8dfa509853f6caaf35689fb0e6559f960181439ee81",
+  "docker_image_id": "sha256:82463994e4eb636b9603742dd3c5ea47c123be397373c77dc52ef5b21d2b7791",
+  "note": "The PR history is consolidated into one Stage 3 commit for submission on main. git_commit records the historical pre-squash snapshot and is not the final submitted revision. This snapshot contains the post-fix code used for local retests; the original official Cases used the distinct evaluated-version artifact. The unchanged JAR SHA-256 and Docker image ID are the authoritative identity of this build."
+}

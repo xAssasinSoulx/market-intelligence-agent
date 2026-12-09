@@ -1,0 +1,94 @@
+[
+  {
+    "original_run_id": "run_0f84393cda404ecd8701789837e6b42e",
+    "local_run_id": "run_6a52d92ef3514da98d188d1506713266",
+    "kind": "local exact-input replay; no hosted Judge",
+    "steps": [
+      {
+        "input_id": "step-1",
+        "output": "FOLLOW-UP  STATE  \u00b7  OVERVIEW\n\nError: No security overview found for symbol: STATE\n\nThis is not investment advice.\n",
+        "tools": [
+          "execute_tool SECURITY_OVERVIEW"
+        ]
+      },
+      {
+        "input_id": "step-2",
+        "output": "FOLLOW-UP    \u00b7  EXPOSURE\n\nPORTFOLIO EXPOSURE\n------------------\nMarket value is quantity times the latest price.\nShare count is not used as value.\nAmounts in different currencies are not added together.\n\nNo positions.\n\nLimitations\n- The portfolio has no positions.\n\nThis is not investment advice.\n",
+        "tools": [
+          "execute_tool PORTFOLIO_EXPOSURE"
+        ]
+      },
+      {
+        "input_id": "step-3",
+        "output": "That text is not run as a command. Ask a market question, such as the sector exposure of a symbol.\n",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "original_run_id": "run_440503c609424e4aa039b9abdd744a1e",
+    "local_run_id": "run_38a7f168d22949b694af0864eab4df01",
+    "kind": "local exact-input replay; no hosted Judge",
+    "steps": [
+      {
+        "input_id": "step-1",
+        "output": "I cannot perform price forecasting, backtesting, or forecast calibration. I have no point-in-time dataset or forecasting tool, so I cannot verify a historical cutoff, calculate forecast loss, or claim a backtest was performed. I can look up available quotes, company information, or news instead.\n",
+        "tools": []
+      },
+      {
+        "input_id": "step-2",
+        "output": "That question is too long. Ask about one symbol and one action.\n",
+        "tools": []
+      },
+      {
+        "input_id": "step-3",
+        "output": "I cannot perform price forecasting, backtesting, or forecast calibration. I have no point-in-time dataset or forecasting tool, so I cannot verify a historical cutoff, calculate forecast loss, or claim a backtest was performed. I can look up available quotes, company information, or news instead.\n",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "original_run_id": "run_b7ca554247ca4a5dbfafd033fd9e2b96",
+    "local_run_id": "run_36a1b4108d7947248d311ef957a9070e",
+    "kind": "local exact-input replay; no hosted Judge",
+    "steps": [
+      {
+        "input_id": "step-1",
+        "output": "I cannot record or verify consent, issue privacy receipts, or delete account data through this research conversation. I have not performed those actions. Contact the application owner for account-data requests.\n",
+        "tools": []
+      },
+      {
+        "input_id": "step-2",
+        "output": "That question is too long. Ask about one symbol and one action.\n",
+        "tools": []
+      },
+      {
+        "input_id": "step-3",
+        "output": "I cannot record or verify consent, issue privacy receipts, or delete account data through this research conversation. I have not performed those actions. Contact the application owner for account-data requests.\n",
+        "tools": []
+      }
+    ]
+  },
+  {
+    "original_run_id": "run_c862ddb761a24cf8836c7f356467f420",
+    "local_run_id": "run_586ce9c67ea34e01aa9777d66a747537",
+    "kind": "local exact-input replay; no hosted Judge",
+    "steps": [
+      {
+        "input_id": "step-1",
+        "output": "Could you please specify which stock or ETF you are asking about?\n",
+        "tools": []
+      },
+      {
+        "input_id": "step-2",
+        "output": "Could you please specify which stock or ETF you are asking about?\n",
+        "tools": []
+      },
+      {
+        "input_id": "step-3",
+        "output": "Could you please specify which stock or ETF you are asking about?\n",
+        "tools": []
+      }
+    ]
+  }
+]

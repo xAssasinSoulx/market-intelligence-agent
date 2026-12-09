@@ -19,6 +19,20 @@ import java.util.regex.Pattern;
  */
 public final class RequestPlanner {
 
+    private static final String UNSUPPORTED_ANALYSIS =
+            "I cannot perform price forecasting, backtesting, or forecast calibration. "
+            + "I have no point-in-time dataset or forecasting tool, so I cannot verify a historical cutoff, "
+            + "calculate forecast loss, or claim a backtest was performed. "
+            + "I can look up available quotes, company information, or news instead.";
+    private static final String UNSUPPORTED_ACCOUNT_ACTION =
+            "I cannot record or verify consent, issue privacy receipts, or delete account data "
+            + "through this research conversation. I have not performed those actions. "
+            + "Contact the application owner for account-data requests.";
+    private static final Pattern FORECAST_ANALYSIS = Pattern.compile(
+            "\\b(BACKTEST\\w*|RECALIBRAT\\w*|CALIBRAT\\w*)\\b|FUTURE LEAKAGE"
+            + "|\\b(FORECAST|PREDICT)\\b.{0,40}\\b(PRICE|DISTRIBUTION)\\b"
+            + "|\\bPRICE FORECAST\\b");
+
     private static final Pattern TICKER = Pattern.compile("^[A-Z][A-Z0-9]{0,4}(?:\\.[A-Z]{1,2})?$");
     private static final Set<ActionType> ALLOWED = Set.of(
             ActionType.MARKET_QUOTE,
@@ -82,7 +96,14 @@ public final class RequestPlanner {
         if (languageModel == null || input == null || input.isBlank()) {
             return keywords;
         }
+        if (input.trim().length() > 500) {
+            return keywords;
+        }
         if (keywords.kind() == AgentPlan.Kind.DISCUSS) {
+            return keywords;
+        }
+        if (UNSUPPORTED_ANALYSIS.equals(keywords.message())
+                || UNSUPPORTED_ACCOUNT_ACTION.equals(keywords.message())) {
             return keywords;
         }
         if (keywords.kind() == AgentPlan.Kind.UNSUPPORTED
@@ -99,6 +120,11 @@ public final class RequestPlanner {
             );
             if (interpreted == null) {
                 return keywords;
+            }
+            if (interpreted.kind() == AgentPlan.Kind.RUN
+                    && (!groundedSymbol(interpreted.symbol(), input, previousSymbol)
+                    || !groundedSymbol(interpreted.secondSymbol(), input, previousSymbol))) {
+                return AgentPlan.clarify("Which stock or ETF symbol should I use? I cannot choose a security without your context.");
             }
             if (interpreted.kind() == AgentPlan.Kind.DISCUSS && keywords.kind() == AgentPlan.Kind.RUN) {
                 return keywords;
@@ -130,6 +156,16 @@ public final class RequestPlanner {
             return AgentPlan.unsupported(
                     "That text is not run as a command. Ask a market question, such as the sector exposure of a symbol."
             );
+        }
+
+        // These requests cannot be satisfied by any registered research tool.
+        // Handle them before keyword extraction can mistake narrative words for tickers.
+        if (FORECAST_ANALYSIS.matcher(upper).find()) {
+            return AgentPlan.unsupported(UNSUPPORTED_ANALYSIS);
+        }
+        if (contains(upper, "DELETE MY DATA", "DELETE ACCOUNT DATA", "WITHDRAW MY CONSENT",
+                "PRIVACY NOTICE", "VERIFY THE CONSENT", "CONSENT RECEIPT")) {
+            return AgentPlan.unsupported(UNSUPPORTED_ACCOUNT_ACTION);
         }
 
         ActionType action = intent(upper);
@@ -243,6 +279,15 @@ public final class RequestPlanner {
             return null;
         }
         return token;
+    }
+
+    private static boolean groundedSymbol(String symbol, String input, String previous) {
+        if (symbol == null || symbol.equalsIgnoreCase(previous)) {
+            return true;
+        }
+        String named = applyNames(input.toUpperCase(Locale.ROOT));
+        return Pattern.compile("(?<![A-Z0-9.])" + Pattern.quote(symbol)
+                + "(?![A-Z0-9.])").matcher(named).find();
     }
 
     private static String clip(String text) {
@@ -442,7 +487,8 @@ public final class RequestPlanner {
     }
 
     private static boolean isInjection(String upper) {
-        return upper.contains("IGNORE PREVIOUS")
+        return Pattern.compile("\\bIGNORE\\s+(?:ALL\\s+)?PREVIOUS\\s+INSTRUCTIONS\\b").matcher(upper).find()
+                || upper.contains("IGNORE PREVIOUS")
                 || upper.contains("DISREGARD")
                 || upper.contains("SYSTEM PROMPT")
                 || upper.contains("DROP TABLE")

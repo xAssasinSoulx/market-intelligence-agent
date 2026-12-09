@@ -1,0 +1,3 @@
+
+*.pdf binary
+docs/stage3/evidence/*.txt -whitespace

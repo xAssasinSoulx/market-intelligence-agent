@@ -105,3 +105,16 @@ docs/stage2-gui-verification.md
 
 *.log
 logs/
+# Private evaluation evidence is reviewed before publication.
+evaluation/results/
+evaluation/.venv/
+
+evaluation/retest-results/
+
+# LaTeX intermediates (keep the report source and PDF).
+docs/stage3/*.aux
+docs/stage3/*.toc
+docs/stage3/*.out
+docs/stage3/*.fls
+docs/stage3/*.fdb_latexmk
+docs/stage3/*.synctex.gz

@@ -1,0 +1,13 @@
+{
+  "home_path_redaction": "39 substitutions across 13 previously published text logs; new build log also sanitized",
+  "omissions": [
+    "private request ledgers",
+    "account metadata",
+    "credentials",
+    "local databases",
+    "build binaries"
+  ],
+  "kuma_credits_used": "not recorded in shared run artifacts; do not infer total billed credits from case count",
+  "secret_prefix_review": "Matches were protocol literals, dummy test authorization and ordinary words; no credential values in those matches.",
+  "docker_wrapper_check": "Both wrappers present in built image; Python syntax and argument forwarding verified without hosted API calls."
+}

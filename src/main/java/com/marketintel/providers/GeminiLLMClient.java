@@ -100,6 +100,11 @@ public final class GeminiLLMClient implements LLMProvider {
     }
 
     private String send(String requestBody, Duration timeout) {
+        return com.marketintel.evaluation.EvalTrace.model(model, requestBody,
+                () -> sendActual(requestBody, timeout));
+    }
+
+    private String sendActual(String requestBody, Duration timeout) {
 
         URI uri = URI.create(
                 BASE_URL + model + ":generateContent"

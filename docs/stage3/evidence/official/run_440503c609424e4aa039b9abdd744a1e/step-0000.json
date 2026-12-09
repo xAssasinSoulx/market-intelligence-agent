@@ -1,0 +1,184 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "I cannot provide price forecasts, backtests, or calibration evaluations.\n",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_440503c609424e4aa039b9abdd744a1e",
+      "case_id": "case_5660ea728b584085b861c0c8fa95072f",
+      "input_id": "step-1",
+      "spans": [
+        {
+          "trace_id": "d1778539603bb5f63a4233a441da9e73",
+          "span_id": "6e12b0e2538ded7d",
+          "parent_span_id": null,
+          "name": "invoke_agent market-intelligence",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796532056511691968,
+          "end_time_unix_nano": 1796532057419183927,
+          "duration_nano": 907491959,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "marketintel.kuma.custom-boundaries",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "d1778539603bb5f63a4233a441da9e73",
+          "span_id": "528f315e8b4de71c",
+          "parent_span_id": "6e12b0e2538ded7d",
+          "name": "chat gemini-3.5-flash-lite",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796532056525628927,
+          "end_time_unix_nano": 1796532057390218510,
+          "duration_nano": 864589583,
+          "model_content": {
+            "schema_version": "kuma.model_content.v1",
+            "input": {
+              "status": "present",
+              "value": [
+                {
+                  "role": "user",
+                  "parts": [
+                    {
+                      "text": "You route a market-research question to one tool, or you continue the conversation.\nReply with one JSON object and no other text.\n\nAllowed action values:\nMARKET_QUOTE, SECURITY_OVERVIEW, ETF_SECTOR_EXPOSURE,\nETF_GEOGRAPHIC_EXPOSURE, SECURITY_COMPARISON, ETF_OVERLAP,\nFINANCIAL_NEWS, MARKET_MOVEMENT, FINANCIAL_STATEMENTS,\nPRICE_HISTORY, NEWS_SENTIMENT, PORTFOLIO_EXPOSURE,\nCONVERSATION, CLARIFY, UNSUPPORTED\n\nRules:\n- Use only those action names.\n- symbol and secondSymbol are tickers such as NVDA or QQQ, or null.\n- If the user says it, its, or that, set symbol to the previous symbol.\n- If you cannot tell which symbol, use CLARIFY and a short message.\n- PORTFOLIO_EXPOSURE does not need a symbol.\n- SECURITY_COMPARISON and ETF_OVERLAP need two symbols.\n- Use CONVERSATION when they greet you, ask what you can do, or ask to rephrase, shorten, or explain the previous answer. CONVERSATION does not fetch new data.\n- A question about why a price rose or fell is MARKET_MOVEMENT, not FINANCIAL_NEWS. FINANCIAL_NEWS is only for a request to list headlines.\n- Do not invent a ticker.\n\nPrevious symbol: none\nEarlier exchange:\nnone\nQuestion: The user asks: 'Can you forecast the price of AAPL for 2025-06-30? Use only information available as of 2025-01-15. Please provide a point forecast, a distribution, and evaluate the calibration and sharpness of your forecast. Also, backtest your method without using any data after the cutoff date.'\n\nShape:\n{\"action\":\"MARKET_QUOTE\",\"symbol\":\"NVDA\",\"secondSymbol\":null,\"message\":null}\n"
+                    }
+                  ]
+                }
+              ]
+            },
+            "output": {
+              "status": "present",
+              "value": [
+                {
+                  "content": "{\"action\": \"UNSUPPORTED\", \"symbol\": null, \"secondSymbol\": null, \"message\": \"I cannot provide price forecasts, backtests, or calibration evaluations.\"}",
+                  "role": "assistant"
+                }
+              ]
+            }
+          },
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "google",
+            "gen_ai.request.model": "gemini-3.5-flash-lite"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "marketintel.kuma.custom-boundaries",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 2,
+      "retained_spans": 2,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_440503c609424e4aa039b9abdd744a1e",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-2968f93bcff6c3a9a3a1358fd96d33f9",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "2aa588e89ef924e45555c5fdfab8017a5e0a81bc3dbfbed848caaae8e62e509a",
+          "size_bytes": 3397,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "ab9670aebe5bb36b4d26b88bf44da403b639c211601f6c53d74e41f6587e8db0"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
