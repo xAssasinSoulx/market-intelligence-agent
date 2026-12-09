@@ -312,3 +312,17 @@ docs/stage2/stage2-report.pdf
 ```
 
 The Stage 2 implementation report is `docs/stage2/stage2-report.pdf`. Diagram sources are in `docs/stage2/uml/`. Rendered Stage 2 figures are in `docs/stage2/uml/rendered/`.
+
+## Stage 3 testing and validation
+
+[Step-by-step execution trajectory](docs/stage3/execution-trajectory.md): commands, actual saved outputs, all 30 original agent turns across ten Cases, and separate before/after retests.
+
+See [evaluation/README.md](evaluation/README.md) for Java 21 Docker build, stateful JSON evaluation, local preflight, and official KUMA runs. Stage 3 evidence and collaboration notes are under [docs/stage3](docs/stage3). The evaluation adapter calls the real conversational agent and isolates each Case in a fresh temporary database.
+
+Stage 3 verification command: `./mvnw -B clean package`. Recorded result: **285 tests, 0 failures, 0 errors, 2 skipped**.
+
+- [Local build and preflight](evaluation/README.md#build-and-local-verification)
+- [Official KUMA evaluation](evaluation/README.md#official-cases)
+- [Stage 3 report](docs/stage3/stage3-report.pdf)
+
+The report uses [the LaTeX source](docs/stage3/stage3-report.tex). Section 1.7 contains the command/output execution trajectory and links to the full walkthrough. Build from `docs/stage3/` with `latexmk -pdf stage3-report.tex`.

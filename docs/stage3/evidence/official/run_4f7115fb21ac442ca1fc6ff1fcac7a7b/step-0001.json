@@ -1,0 +1,131 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "That text is not run as a command. Ask a market question, such as the sector exposure of a symbol.\n",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 0,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_4f7115fb21ac442ca1fc6ff1fcac7a7b",
+      "case_id": "case_5c1fb27fb5ed4936b3872918727d5a7d",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "d910b81e2fcbcd2efb2a19555cd21a8c",
+          "span_id": "e9968a4534858022",
+          "parent_span_id": null,
+          "name": "invoke_agent market-intelligence",
+          "kind": "internal",
+          "status": "ok",
+          "start_time_unix_nano": 1796574488809213419,
+          "end_time_unix_nano": 1796574488813820169,
+          "duration_nano": 4606750,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {
+            "service.name": "unknown_service:java",
+            "telemetry.sdk.language": "java",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.68.0"
+          },
+          "scope": {
+            "name": "marketintel.kuma.custom-boundaries",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 1,
+      "retained_spans": 1,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_4f7115fb21ac442ca1fc6ff1fcac7a7b",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-7748ee306cf01891448bc931f7c67cd0",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "e96db0697e436f58b6c962048af00fafeffbebd5bc0eb9acb9f5ab85d9267e97",
+          "size_bytes": 801,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "31743868166bd31211fbfd8453f661baa60a8272a167d65ca252c94783db222e"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 0,
+      "retained_count": 0,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

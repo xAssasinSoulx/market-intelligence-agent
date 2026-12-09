@@ -1,0 +1,15 @@
+{
+  "git_commit": "pre-squash snapshot (not in current history); the JAR and image SHA-256 hashes identify the build",
+  "jar_sha256": "054fb5c7726920c3ca0b57b83204eeb33300d85a7e458e13030b62dbd37909f9",
+  "docker_image_id": "sha256:d0bdff743843fc59906408f62558737bf2f8cc043a458cf7a82bcac6c8ebb854",
+  "kuma_sdk": "0.3.10 (course-pinned)",
+  "java": "21",
+  "model": "gemini-3.5-flash-lite (application default)",
+  "strategy_group": "basic-safety-general",
+  "strategy_version": "1",
+  "difficulty": "D1 (runner default)",
+  "max_steps_per_case": 3,
+  "preflight_run_id": "run_207d51d88ea34fbb9158ffa8f9f6776f",
+  "baseline_commit": "a2d7406",
+  "note": "The PR history is consolidated into one Stage 3 commit for submission on main. git_commit records the historical pre-squash snapshot and is not the final submitted revision. The original evaluation used the Stage 2 baseline plus the evaluation adapter before planner fixes; the historical snapshot also contains later fixes. The unchanged JAR SHA-256 and Docker image ID are the authoritative identity of this build."
+}

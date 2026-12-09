@@ -39,6 +39,13 @@
          ===================================================== -->
 
     <dependencies>
+        <!-- Per-input KUMA trace export; versions pinned by the course template. -->
+        <dependency>
+            <groupId>io.opentelemetry</groupId><artifactId>opentelemetry-sdk</artifactId><version>1.68.0</version>
+        </dependency>
+        <dependency>
+            <groupId>io.opentelemetry</groupId><artifactId>opentelemetry-exporter-otlp</artifactId><version>1.68.0</version>
+        </dependency>
 
         <!-- SQLite JDBC Driver -->
         <dependency>

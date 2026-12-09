@@ -53,9 +53,8 @@ public class ToolManager {
         )
                 .map(
                         tool ->
-                                tool.execute(
-                                        request
-                                )
+                                com.marketintel.evaluation.EvalTrace.tool(request,
+                                        () -> tool.execute(request))
                 )
                 .orElseGet(
                         () ->

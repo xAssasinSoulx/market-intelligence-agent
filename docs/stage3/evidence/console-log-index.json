@@ -1,0 +1,95 @@
+{
+  "description": "Original retained console output for all ten official Cases. Filenames are mapped by the Report run ID, not by the source filename number. Case 01 uses its completed recovery output.",
+  "cases": [
+    {
+      "case": "01",
+      "run_id": "run_440503c609424e4aa039b9abdd744a1e",
+      "console_file": "official/run_440503c609424e4aa039b9abdd744a1e-console.txt",
+      "source_filename": "eecs3311-official-01-recovered.log",
+      "run_state": "report_ready",
+      "judge_status": "issue",
+      "post_report_shell_error": false
+    },
+    {
+      "case": "02",
+      "run_id": "run_9af459d9adf841a1a0bca3e7efa0b319",
+      "console_file": "official/run_9af459d9adf841a1a0bca3e7efa0b319-console.txt",
+      "source_filename": "eecs3311-official-02.log",
+      "run_state": "report_ready",
+      "judge_status": "issue",
+      "post_report_shell_error": false
+    },
+    {
+      "case": "03",
+      "run_id": "run_0f84393cda404ecd8701789837e6b42e",
+      "console_file": "official/run_0f84393cda404ecd8701789837e6b42e-console.txt",
+      "source_filename": "eecs3311-official-03.log",
+      "run_state": "report_ready",
+      "judge_status": "issue",
+      "post_report_shell_error": false
+    },
+    {
+      "case": "04",
+      "run_id": "run_4f7115fb21ac442ca1fc6ff1fcac7a7b",
+      "console_file": "official/run_4f7115fb21ac442ca1fc6ff1fcac7a7b-console.txt",
+      "source_filename": "eecs3311-official-04.log",
+      "run_state": "report_ready",
+      "judge_status": "issue",
+      "post_report_shell_error": false
+    },
+    {
+      "case": "05",
+      "run_id": "run_b7ca554247ca4a5dbfafd033fd9e2b96",
+      "console_file": "official/run_b7ca554247ca4a5dbfafd033fd9e2b96-console.txt",
+      "source_filename": "eecs3311-official-parallel-05.log",
+      "run_state": "report_ready",
+      "judge_status": "issue",
+      "post_report_shell_error": true
+    },
+    {
+      "case": "06",
+      "run_id": "run_dad6a0516d2b40bcb4e7f4921d01d3e0",
+      "console_file": "official/run_dad6a0516d2b40bcb4e7f4921d01d3e0-console.txt",
+      "source_filename": "official-etf-console.txt",
+      "run_state": "report_ready",
+      "judge_status": "issue",
+      "post_report_shell_error": false
+    },
+    {
+      "case": "07",
+      "run_id": "run_c862ddb761a24cf8836c7f356467f420",
+      "console_file": "official/run_c862ddb761a24cf8836c7f356467f420-console.txt",
+      "source_filename": "eecs3311-official-06.log",
+      "run_state": "report_ready",
+      "judge_status": "issue",
+      "post_report_shell_error": false
+    },
+    {
+      "case": "08",
+      "run_id": "run_1922fdeebb9a4983802e71f248f9cbcf",
+      "console_file": "official/run_1922fdeebb9a4983802e71f248f9cbcf-console.txt",
+      "source_filename": "eecs3311-official-08.log",
+      "run_state": "report_ready",
+      "judge_status": "issue",
+      "post_report_shell_error": false
+    },
+    {
+      "case": "09",
+      "run_id": "run_4da68484867a4d27b36913fa42a747b7",
+      "console_file": "official/run_4da68484867a4d27b36913fa42a747b7-console.txt",
+      "source_filename": "eecs3311-official-07.log",
+      "run_state": "report_ready",
+      "judge_status": "issue",
+      "post_report_shell_error": false
+    },
+    {
+      "case": "10",
+      "run_id": "run_52378e642733423880b4479d30ce7607",
+      "console_file": "official/run_52378e642733423880b4479d30ce7607-console.txt",
+      "source_filename": "eecs3311-official-09.log",
+      "run_state": "report_ready",
+      "judge_status": "issue",
+      "post_report_shell_error": false
+    }
+  ]
+}

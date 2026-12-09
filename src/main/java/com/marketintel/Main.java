@@ -24,6 +24,9 @@ public class Main {
      * Tests call this directly so a failure does not exit the JVM.
      */
     public static int run(String[] args) {
+        if (args.length == 1 && "--eval-session".equals(args[0])) {
+            return com.marketintel.evaluation.EvalMain.run();
+        }
         final CliOptions parsed;
         try {
             parsed = CliOptions.parse(args);
