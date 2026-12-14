@@ -18,6 +18,12 @@ Alpha Vantage can also serve news. That route is not registered, because the fre
 
 This is a market-research tool for EECS 3311. It does not give investment advice.
 
+## Demonstration video
+
+The Stage 2 demonstration recording shows the window (GUI) and the terminal (CLI): [https://www.youtube.com/watch?v=J7uWTaclC8k](https://www.youtube.com/watch?v=J7uWTaclC8k).
+
+One recording shows both together. Per-feature timestamps are in the Demonstration index of the Stage 2 report, [docs/stage2/stage2-report.pdf](docs/stage2/stage2-report.pdf) (source: [docs/stage2/stage2-report.tex](docs/stage2/stage2-report.tex)).
+
 ## Requirements
 
 - JDK 21
@@ -314,6 +320,8 @@ docs/stage2/stage2-report.pdf
 The Stage 2 implementation report is `docs/stage2/stage2-report.pdf`. Diagram sources are in `docs/stage2/uml/`. Rendered Stage 2 figures are in `docs/stage2/uml/rendered/`.
 
 ## Stage 3 testing and validation
+
+The Stage 2 demonstration of the window and the terminal is linked under [Demonstration video](#demonstration-video). Per-feature timestamps are in the Demonstration index of [docs/stage2/stage2-report.pdf](docs/stage2/stage2-report.pdf).
 
 [Step-by-step execution trajectory](docs/stage3/execution-trajectory.md): commands, actual saved outputs, all 30 original agent turns across ten Cases, and separate before/after retests.
 
